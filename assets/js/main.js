@@ -265,6 +265,7 @@
   // etkileşimli terminal
   $$('.iterm').forEach(box => {
     const out = $('.out', box), inp = $('input', box), hist = []; let hi = 0;
+    if (!out || !inp) return;
     const say = (h, c = '') => out.insertAdjacentHTML('beforeend', `<div class="line ${c}">${h}</div>`);
     const cmds = {
       help: () => say('komutlar: <span class="y">join</span> · <span class="y">events</span> · <span class="y">hackathon</span> · <span class="y">projects</span> · <span class="y">sponsors</span> · <span class="y">whoami</span> · <span class="y">theme</span> · <span class="y">clear</span>'),

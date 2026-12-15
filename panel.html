@@ -23,7 +23,33 @@
   .act div{display:flex;gap:10px}.act time{color:var(--muted);flex:none;width:52px}
   .act .g{color:var(--teal)}
   .side .logo{margin:0 12px 18px}
-  @media(max-width:900px){.side{display:flex;position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.side .qr-card,.side .logo{display:none}}
+  .side .qr{width:64px;height:64px}
+  .tabs{border-bottom-color:var(--line)}.tabs button{font-size:15px;padding:8px 0}
+  @media(max-width:1080px){
+    .side{display:flex;position:sticky;top:0;z-index:40;height:auto;flex-direction:row;align-items:center;gap:6px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
+    .side::-webkit-scrollbar{display:none}
+    .side .logo{margin:0 8px 0 0;flex:none;font-size:20px}
+    .side a.it{flex:none;padding:8px 12px;white-space:nowrap;font-size:14px;border:1px solid var(--line);border-radius:99px}
+    .side a.it.on{box-shadow:none;border-color:var(--teal);color:var(--teal)}
+    .side a.it .cnt{margin-left:6px}
+    .side a.it .mini,.side .qr-card{display:none}
+  }
+  @media(max-width:640px){
+    .main-p{padding:18px 14px 90px}
+    .p-top{gap:12px}.p-top .av.lg{width:52px;height:52px;font-size:22px}
+    .p-top h1{font-size:28px}
+    .p-top>.row{margin-left:0!important;width:100%;display:grid;grid-template-columns:auto 1fr;gap:8px}
+    .p-top>.row .btn{justify-content:center}
+    .kpis{grid-template-columns:1fr 1fr!important;gap:10px;margin-top:18px}
+    .kpi{padding:14px!important}.kpi .v{font-size:32px!important}.kpi .label,.kpi .d{font-size:10.5px}
+    .p-grid{gap:10px;margin-top:10px}
+    .chart{gap:12px;height:170px}.chart .b b{font-size:18px}.chart .b span{font-size:10.5px;text-align:center}
+    .between{flex-wrap:wrap;gap:4px 10px}
+    .act{font-size:12px}.act div{gap:8px}.act time{width:42px}
+    .lb-row{grid-template-columns:26px 30px 1fr auto;gap:8px}
+    .lb-row .xp{font-size:13px}
+    .badges{grid-template-columns:repeat(4,1fr);gap:8px}
+  }
 </style>
 </head>
 <body data-page="panel">
@@ -82,9 +108,10 @@
         <p class="mini mt16">hnsw 4,5× hızlı. Cuma atölyesinin ikinci oturumunda canlı.</p>
       </div>
       <div class="card">
-        <div class="between"><b>Sıralama</b><div class="tabs" data-tabs><button class="chip on" data-t="lx">XP</button> <button class="chip" data-t="lp">PR</button></div></div>
-        <div id="t-lx" class="tab-pane mt8" data-leaders="7" data-key="xp"></div>
-        <div id="t-lp" class="tab-pane mt8" data-leaders="7" data-key="pr" hidden></div>
+        <div class="between"><b>Sıralama</b><span class="mini mono">güz dönemi</span></div>
+        <div class="tabs mt8" data-tabs><button class="on" data-t="lx">XP</button><button data-t="lp">PR katkısı</button></div>
+        <div id="t-lx" class="tab-pane on mt8" data-leaders="7" data-key="xp"></div>
+        <div id="t-lp" class="tab-pane mt8" data-leaders="7" data-key="pr"></div>
       </div>
 
       <div class="card">
@@ -97,7 +124,7 @@
           <div><time>1 hf</time><span>Paper kulübü · “LoRA” özetin yayında</span></div>
           <div><time>2 hf</time><span>Seri 9 haftaya çıktı 🔥</span></div>
         </div>
-        <div class="term mt16 iterm"><pre><span class="y">$</span> dtc join --kampus</pre></div>
+        <div class="term mt16"><pre><span class="y">$</span> dtc join --kampus</pre></div>
       </div>
       <div class="card">
         <div class="between"><b>Rozetler</b><span class="mini mono" id="bc"></span></div>
@@ -112,7 +139,7 @@
   // panel: ad, xp halkası, grafik, rozet, qr
   const { $, $$, store } = $dtc;
   const u = store.get('user'); if (u && u.n) $('#hi').textContent = 'Merhaba, ' + u.n.split(' ')[0];
-  setTimeout(() => { $('#ring').style.setProperty('--p', 78); $$('#chart i').forEach(i => i.style.height = i.dataset.h + '%'); }, 300);
+  setTimeout(() => { $('#ring').style.setProperty('--p', 78); $$('#chart i').forEach(i => i.style.height = i.dataset.h + '%'); $$('.heat').forEach(h => h.scrollLeft = h.scrollWidth); }, 300);
   const B = DTC.badges;
   $('#badges').innerHTML = B.map(b => `<div class="bdg ${b.got ? 'got' : 'lock'}" data-toast="${b.got ? b.n + ' rozeti sende' : b.n + ': henüz kilitli'}" data-ic="${b.got ? '★' : '🔒'}">${b.i}<small>${b.n}</small></div>`).join('');
   $('#bc').textContent = `${B.filter(b => b.got).length}/${B.length}`;
