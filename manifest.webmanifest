@@ -1,0 +1,12 @@
+{
+  "name": "dtc · Developer Tech Community",
+  "short_name": "{dtc}",
+  "description": "Kampüste yapay zekâ ve yazılım topluluğu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eeebe5",
+  "theme_color": "#13806f",
+  "lang": "tr",
+  "icons": [{ "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

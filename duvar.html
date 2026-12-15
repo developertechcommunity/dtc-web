@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duvar · {dtc}</title>
+<meta name="description" content="dtc topluluk duvarı: kod parçaları, repolar, anketler ve etkinlik notları.">
+<meta property="og:title" content="{dtc} duvarı">
+<meta property="og:description" content="Topluluğun ne paylaştığına bak: kod, repo, anket.">
+<meta property="og:image" content="https://necmettincimen.github.io/dtc-web/assets/img/og.svg">
+<meta name="theme-color" content="#13806f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('dtc:theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+  .composer textarea{width:100%;min-height:70px;border:0;background:transparent;resize:vertical;font:inherit;font-size:17px;outline:0;color:var(--ink)}
+  .composer .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+  .feed{display:flex;flex-direction:column;gap:16px}
+  .new{animation:up .5s}
+</style>
+</head>
+<body data-page="duvar">
+<div id="nav"></div>
+
+<main class="wrap sec" style="padding-top:28px">
+  <div class="between wrapflex">
+    <div><span class="eyebrow">// duvar</span><h1 class="display" style="margin:6px 0 0;font-size:clamp(40px,6vw,72px)">Topluluk ne yapıyor?</h1></div>
+    <div class="row"><span class="ldot"></span><span class="mono mini">86 kişi çevrimiçi</span></div>
+  </div>
+
+  <div class="stories mt24" id="stories"></div>
+
+  <div class="two mt16">
+    <div class="feed">
+      <form class="card composer" id="comp">
+        <div class="row" style="align-items:flex-start"><span class="av" style="background:#e07a5f">A</span><textarea id="txt" placeholder="Ne üzerinde çalışıyorsun, Ayşe? (Ctrl+Enter ile paylaş)" maxlength="500"></textarea></div>
+        <div class="tools mt8">
+          <button type="button" class="chip" data-ins="```\n\n```">⌘ Kod</button>
+          <button type="button" class="chip" data-toast="Görsel yükleme yakında" data-ic="🖼">🖼 Görsel</button>
+          <button type="button" class="chip" data-toast="Anket oluşturma yakında" data-ic="▤">▤ Anket</button>
+          <button type="button" class="chip" data-ins="📅 ">📅 Etkinlik</button>
+          <span class="mini" style="margin-left:auto" id="cc">0/500</span>
+          <button class="btn btn-teal btn-sm">Paylaş</button>
+        </div>
+      </form>
+
+      <div class="chips row wrapflex" data-filter="#posts .post">
+        <button class="chip on" data-f="all">Hepsi</button><button class="chip" data-f="kod">Kod</button><button class="chip" data-f="repo">Repo</button><button class="chip" data-f="anket">Anket</button><button class="chip" data-f="etkinlik">Etkinlik</button>
+      </div>
+
+      <div class="feed" id="posts">
+        <article class="post card" data-type="kod">
+          <div class="p-head"><span class="av" style="background:#13806f">S</span><div><div class="p-name">Selin Aydın <span class="pill sm">mentor</span></div><div class="p-meta">2 sa · RAG atölyesi</div></div></div>
+          <div class="p-body"><p>Cuma atölyesi için chunk ayarlarını sabitledim. Ders notlarında en iyi sonucu bu verdi, ragas skoru <b>0.71 → 0.84</b>:</p>
+            <div class="term"><button class="copy-btn" data-copy>kopyala</button><pre><span class="k">splitter</span> = RecursiveCharacterTextSplitter(
+    chunk_size=<span class="y">512</span>, chunk_overlap=<span class="y">64</span>)</pre></div></div>
+          <div class="p-tags"><span class="tag">#rag</span><span class="tag">#pgvector</span><span class="tag">#atölye</span></div>
+          <div class="p-stats"><span><b id="lk1">47</b> beğeni</span><span>12 yorum · 3 paylaşım</span></div>
+          <div class="p-actions"><button data-like="selin" data-base="47" data-cnt="#lk1"><span class="heart">♥</span> Beğen</button><button data-cmt>💬 Yorum</button><button data-share>↗ Paylaş</button><button data-toast="Kaydedildi" data-ic="🔖">🔖 Kaydet</button></div>
+        </article>
+
+        <article class="post card" data-type="repo">
+          <div class="p-head"><span class="av" style="background:#3d5a80">C</span><div><div class="p-name">Can Aksoy</div><div class="p-meta">5 sa · Bilgisayar Müh. 2</div></div></div>
+          <div class="p-body"><p>Atölyeden sonra yemekhane menüsüne RAG taktım. “Yarın vegan ne var?” diye soruyorsun, cevap geliyor 😄 PR'a açık.</p>
+            <a class="repo-card" href="projeler.html"><span class="rlogo">{ }</span><div><b class="mono">canaksoy/menu-rag</b><div class="rmeta">Python · ★ 23 · 4 fork · MIT</div></div></a></div>
+          <div class="p-tags"><span class="tag">#ilkproje</span><span class="tag">#rag</span></div>
+          <div class="p-stats"><span><b id="lk2">31</b> beğeni</span><span>8 yorum</span></div>
+          <div class="p-actions"><button data-like="can" data-base="31" data-cnt="#lk2"><span class="heart">♥</span> Beğen</button><button data-cmt>💬 Yorum</button><button data-share>↗ Paylaş</button><button data-toast="Kaydedildi" data-ic="🔖">🔖 Kaydet</button></div>
+        </article>
+
+        <article class="post card" data-type="anket">
+          <div class="p-head"><span class="av" style="background:#8a5a12">E</span><div><div class="p-name">Elif Koç <span class="pill sm">paper kulübü</span></div><div class="p-meta">1 gün · Anket</div></div></div>
+          <div class="p-body"><p>Ocak'taki paper kulübünde hangisini okuyalım?</p>
+            <div data-poll="paper-ocak" data-votes="[58,42]">
+              <div class="poll-opt"><i class="fill"></i><span>Attention Is All You Need</span><span class="pct"></span></div>
+              <div class="poll-opt"><i class="fill"></i><span>LoRA: Low-Rank Adaptation</span><span class="pct"></span></div>
+              <p class="mini poll-info mt8"></p>
+            </div></div>
+          <div class="p-actions"><button data-like="elif" data-base="19" data-cnt="#none"><span class="heart">♥</span> Beğen</button><button data-cmt>💬 Yorum</button><button data-share>↗ Paylaş</button><button data-toast="Kaydedildi" data-ic="🔖">🔖 Kaydet</button></div>
+        </article>
+
+        <article class="post card" data-type="etkinlik">
+          <div class="p-head"><span class="av" style="background:#0f6b5e">M</span><div><div class="p-name">Mert Kaya</div><div class="p-meta">2 gün · Benchmark</div></div></div>
+          <div class="p-body"><p>pgvector'de ivfflat'tan hnsw'ye geçtik. 50K chunk, p95 gecikme:</p>
+            <div class="card" style="background:var(--sand);border:0">
+              <div class="between mono mini"><span>ivfflat</span><span>180 ms</span></div><div class="bar-p mt8"><i style="width:100%;background:#d9776c"></i></div>
+              <div class="between mono mini mt16"><span>hnsw</span><span>40 ms</span></div><div class="bar-p mt8"><i style="width:22%"></i></div>
+            </div>
+            <p class="mini mt8">Cuma atölyede ikinci oturumda canlı göstereceğim → <a href="etkinlik.html" style="color:var(--teal)">RAG atölyesi</a></p></div>
+          <div class="p-stats"><span><b id="lk4">64</b> beğeni</span><span>21 yorum</span></div>
+          <div class="p-actions"><button data-like="mert" data-base="64" data-cnt="#lk4"><span class="heart">♥</span> Beğen</button><button data-cmt>💬 Yorum</button><button data-share>↗ Paylaş</button><button data-toast="Kaydedildi" data-ic="🔖">🔖 Kaydet</button></div>
+        </article>
+      </div>
+    </div>
+
+    <aside class="feed">
+      <div class="card teal">
+        <span class="label" style="color:#fff">CUMA 19:00 · LAB 3</span>
+        <h3 style="font:800 28px/1.05 var(--f-display);margin:8px 0">RAG'i sıfırdan kur</h3>
+        <div class="cd cd-boxes mt8" data-cd="2026-12-18T19:00:00+03:00"><div><b>00</b><span>gün</span></div><div><b>00</b><span>saat</span></div><div><b>00</b><span>dak</span></div><div><b>00</b><span>san</span></div></div>
+        <a class="btn btn-dark mt16" href="etkinlik.html" style="width:100%">Yerimi ayır →</a>
+      </div>
+      <div class="card">
+        <div class="between"><b>Bu haftanın liderleri</b><a class="link-arr" href="panel.html">Panel →</a></div>
+        <div class="mt8" data-leaders="5" data-key="xp"></div>
+      </div>
+      <div class="card">
+        <b>Trend etiketler</b>
+        <div class="row wrapflex mt16"><span class="tag">#rag 124</span><span class="tag">#hackathon 98</span><span class="tag">#pgvector 41</span><span class="tag">#lora 37</span><span class="tag">#kaggle 29</span><span class="tag">#ilkproje 22</span></div>
+      </div>
+      <div class="card dark">
+        <span class="label" style="color:var(--teal-l)">HACKATHON_25</span>
+        <p style="margin:8px 0 0;font:800 26px/1.1 var(--f-display)">Takımında <span style="color:var(--teal-l)">ML</span> eksik mi?</p>
+        <a class="btn btn-teal btn-sm mt16" href="hackathon.html">Takım ilanlarına bak →</a>
+      </div>
+    </aside>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // hikâyeler, paylaşım, yorum
+  const { $, $$, store } = $dtc;
+  const hues = [168, 20, 210, 40, 280, 340, 120, 190];
+  $('#stories').innerHTML = [['+', 'Senin'], ['S', 'selin'], ['M', 'mertk'], ['E', 'elifk'], ['B', 'burakt'], ['Z', 'zeynept'], ['C', 'canayd'], ['K', 'kaggle'], ['H', 'hack25']]
+    .map(([c, n], i) => `<div class="story" data-toast="@${n} hikâyesi açıldı" data-ic="◎"><span class="ring ${i > 5 ? 'seen' : ''}"><span class="av" style="background:hsl(${hues[i % 8]} 45% 42%)">${c}</span></span>${n}</div>`).join('');
+  $$('.story').forEach(s => s.addEventListener('click', () => s.querySelector('.ring').classList.add('seen')));
+
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const render = p => {
+    const body = esc(p.t).replace(/```\n?([\s\S]*?)```/g, (_, c) => `</p><div class="term"><pre>${c}</pre></div><p>`);
+    return `<article class="post card new" data-type="${p.ty}"><div class="p-head"><span class="av" style="background:#e07a5f">A</span><div><div class="p-name">Ayşe Yılmaz <span class="pill sm">sen</span></div><div class="p-meta">${p.w}</div></div></div><div class="p-body"><p>${body}</p></div><div class="p-actions"><button data-toast="Kendi gönderini beğendin 😄" data-ic="♥"><span class="heart">♥</span> Beğen</button><button data-cmt>💬 Yorum</button><button data-share>↗ Paylaş</button><button data-del>🗑 Sil</button></div></article>`;
+  };
+  const mine = store.get('posts', []);
+  $('#posts').insertAdjacentHTML('afterbegin', mine.map(render).join(''));
+
+  const txt = $('#txt'), cc = $('#cc');
+  txt.addEventListener('input', () => cc.textContent = txt.value.length + '/500');
+  txt.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#comp').requestSubmit(); });
+  $$('[data-ins]').forEach(b => b.addEventListener('click', () => { txt.value += b.dataset.ins.replace(/\\n/g, '\n'); txt.focus(); }));
+  $('#comp').addEventListener('submit', e => {
+    e.preventDefault(); const t = txt.value.trim(); if (!t) return toast('Önce bir şey yaz', '!');
+    const p = { t, ty: t.includes('```') ? 'kod' : t.startsWith('📅') ? 'etkinlik' : 'all', w: 'şimdi · +5 XP' };
+    const all = [p, ...store.get('posts', [])].slice(0, 10); store.set('posts', all);
+    $('#posts').insertAdjacentHTML('afterbegin', render(p)); txt.value = ''; cc.textContent = '0/500'; toast('Paylaşıldı · +5 XP', '✓');
+  });
+  $('#posts').addEventListener('click', e => {
+    if (e.target.closest('[data-cmt]')) return toast('Yorumlar yakında açılıyor', '💬');
+    const d = e.target.closest('[data-del]'); if (!d) return;
+    const art = d.closest('.post'), i = $$('#posts .post.new').indexOf(art);
+    const all = store.get('posts', []); all.splice(i, 1); store.set('posts', all); art.remove(); toast('Silindi', '🗑');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG atölyesi · {dtc}</title>
+<meta name="description" content="Ders notlarına kaynak göstererek cevap veren bir RAG hattı kur. 18 Aralık Cuma 19:00, B blok Lab 3.">
+<meta property="og:title" content="RAG atölyesi · 18.12 Cuma 19:00">
+<meta property="og:description" content="Üç saat sonra elinde çalışan bir RAG hattı olacak. 18 yer kaldı.">
+<meta property="og:image" content="https://necmettincimen.github.io/dtc-web/assets/img/og.svg">
+<meta name="theme-color" content="#13806f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('dtc:theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="paper" data-page="takvim">
+<div id="nav"></div>
+
+<main class="wrap">
+  <div class="ed-top" style="border:0"><div class="row mt16" style="height:auto"><a href="index.html#takvim">Takvim</a><span>/</span><span>Atölye</span><span>/</span><b style="color:var(--ink)">RAG</b></div></div>
+
+  <header class="ed-mast" style="display:block">
+    <div class="row wrapflex"><span class="st-b g">● KAYIT AÇIK</span><span class="tag">ATÖLYE #24</span><span class="tag">ORTA SEVİYE</span><span class="tag">3 SAAT</span></div>
+    <h1 class="mt16">RAG: Ders notlarınla<br><b>konuşan</b> asistan.</h1>
+    <p class="quote-serif" style="max-width:760px;font-style:normal;color:var(--ink-2)">Üç saat sonra elinde, ders notlarına kaynak göstererek cevap veren çalışan bir hat olacak.</p>
+  </header>
+
+  <div class="ed-grid">
+    <div class="ed-main">
+      <div class="tabs" data-tabs>
+        <button class="on" data-t="hak">Hakkında</button>
+        <button data-t="prog">Program</button>
+        <button data-t="mat">Materyal <span class="n">4</span></button>
+        <button data-t="kat">Katılımcılar <span class="n">42</span></button>
+        <button data-t="sor">Sorular <span class="n">9</span></button>
+      </div>
+
+      <div class="tab-pane on" id="t-hak">
+        <h2 class="ed-h">Ne yapacağız?</h2>
+        <p style="font-size:19px;line-height:1.6">Vize haftası geliyor ve 200 sayfalık PDF'in içinde “final hangi hafta?” sorusunun cevabını aramak istemiyorsun. Bu atölyede ders notlarını parçalayıp vektör veritabanına koyacak, soruya en yakın parçaları bulup bir LLM'e kaynak göstererek cevaplatacağız. Sonunda da <b>ragas</b> ile ne kadar iyi çalıştığını ölçeceğiz.</p>
+        <div class="term bar mt24"><span class="t-title">ask.py</span>
+          <pre data-typing='[["$ python ask.py \"Final hangi hafta?\"","p"],["<span class=\"c\">retrieving 4 chunk · 38 ms</span>"],["<span class=\"g\">→</span> Final sınavı 15. haftada, 12 Ocak Pazartesi."],["<span class=\"y\">[kaynak]</span> ders-izlencesi.pdf · s.3"]]'></pre></div>
+
+        <div class="ed-sec-t mt48"><span>Ön hazırlık</span><span>~10 dk</span></div>
+        <div class="term mt8"><button class="copy-btn" data-copy>kopyala</button><pre>git clone github.com/dtc/rag-atolye
+pip install -r requirements.txt
+ollama pull llama3.1:8b</pre></div>
+
+        <div class="ed-sec-t mt48"><span>Seviyen uygun mu?</span><span id="lv">0/4</span></div>
+        <div data-checks="rag-lv" data-out="#lv">
+          <div class="check"><i>✓</i><span>Python'da fonksiyon yazabiliyorum</span></div>
+          <div class="check"><i>✓</i><span>pip ile paket kurdum</span></div>
+          <div class="check"><i>✓</i><span>Bir API'ye istek attım</span></div>
+          <div class="check"><i>✓</i><span>“Embedding” kelimesini duydum (anlamasan da olur)</span></div>
+        </div>
+
+        <div class="ed-sec-t mt48"><span>Anlatanlar</span><span>2</span></div>
+        <div class="speaker"><span class="av lg" style="background:#13806f">SA</span><div><h4>Selin Aydın</h4><p class="mini" style="margin:4px 0 0">Bilgisayar Müh. 4 · pgvector katkıcısı · 12 atölye anlattı</p></div></div>
+        <div class="speaker"><span class="av lg" style="background:#e07a5f">MK</span><div><h4>Mert Kaya</h4><p class="mini" style="margin:4px 0 0">Yapay Zekâ YL · arama sistemleri · hnsw ile p95'i 180 → 40 ms indirdi</p></div></div>
+      </div>
+
+      <div class="tab-pane" id="t-prog">
+        <h2 class="ed-h">Akış</h2>
+        <div class="tl-row"><span class="tm">18:45</span><span class="nd"><i></i></span><div><div class="ti">Kapı, QR, Wi-Fi</div><div class="who">QR kartını hazırla, prize yakın otur.</div></div></div>
+        <div class="tl-row now"><span class="tm">19:00</span><span class="nd"><i></i></span><div><div class="ti">Chunk, embed, index</div><div class="who">Selin Aydın · 50 dk</div></div></div>
+        <div class="tl-row"><span class="tm">19:55</span><span class="nd"><i></i></span><div><div class="ti">Retrieval + prompt</div><div class="who">Mert Kaya · 50 dk</div></div></div>
+        <div class="tl-row"><span class="tm">21:00</span><span class="nd"><i></i></span><div><div class="ti">ragas ile ölç</div><div class="who">Hep birlikte · 30 dk</div></div></div>
+        <div class="tl-row"><span class="tm">21:30</span><span class="nd"><i></i></span><div><div class="ti">Demo turu, pizza 🍕</div><div class="who">En iyi skor bir dtc tişörtü kazanır.</div></div></div>
+      </div>
+
+      <div class="tab-pane" id="t-mat">
+        <h2 class="ed-h">Materyal</h2>
+        <div class="showcase">
+          <a href="#" data-toast="Repo bağlantısı atölye günü açılır" data-ic="🔒"><h4>rag-atolye</h4><p class="mini">★ 38 · 12 fork · Python</p></a>
+          <a href="#" data-toast="Colab defteri atölye günü açılır" data-ic="🔒"><h4>Colab · T4</h4><p class="mini">GPU'n yoksa buradan çalış</p></a>
+          <a href="#" data-toast="Slaytlar atölye sonrası paylaşılır" data-ic="📄"><h4>Slaytlar</h4><p class="mini">PDF · 42 sayfa</p></a>
+        </div>
+        <p class="mini mt24">🎥 Kayıt videosu etkinlikten sonra YouTube'a yüklenir.</p>
+      </div>
+
+      <div class="tab-pane" id="t-kat">
+        <h2 class="ed-h"><span data-seat="taken">42</span> kişi geliyor</h2>
+        <div class="avs" id="avs"></div>
+        <p class="mini mt16">14 bölümden · %38'i ilk atölyesine geliyor</p>
+      </div>
+
+      <div class="tab-pane" id="t-sor">
+        <h2 class="ed-h">Sorular</h2>
+        <div class="faq">
+          <details open><summary>GPU'm yok, olur mu?</summary><div class="ans">Olur. Colab T4 defteri hazır; ayrıca 8B model dizüstünde de yavaş ama çalışıyor.</div></details>
+          <details><summary>Hangi veritabanını kullanacağız?</summary><div class="ans">Postgres + pgvector. Docker ile tek komut, kurulum repoda.</div></details>
+          <details><summary>OpenAI anahtarı gerekiyor mu?</summary><div class="ans">Hayır. Tamamen yerel: ollama + açık model.</div></details>
+          <details><summary>Kendi ders notumu getirebilir miyim?</summary><div class="ans">Kesinlikle, PDF ya da markdown getir. Atölye sonunda kendi notlarınla konuşuyor olacaksın.</div></details>
+          <details><summary>Sertifika var mı?</summary><div class="ans">Var, panelinde dijital sertifika olarak çıkar ve +120 XP kazandırır.</div></details>
+        </div>
+        <form class="ask-box mt24" onsubmit="event.preventDefault();this.reset();toast('Sorun anlatıcıya iletildi','?')"><input class="inp" placeholder="Sorunu yaz, anlatıcıya iletelim…" required><button class="btn btn-dark">Gönder</button></form>
+      </div>
+    </div>
+
+    <aside class="ed-side">
+      <div style="position:sticky;top:90px">
+        <span class="label">BAŞLAMASINA</span>
+        <div class="cd mt8" data-cd="2026-12-18T19:00:00+03:00"><div><b>00</b><span>gün</span></div><div><b>00</b><span>saat</span></div><div><b>00</b><span>dak</span></div><div><b>00</b><span>san</span></div></div>
+        <dl class="kv mt16">
+          <dt>Tarih</dt><dd>18 Aralık Cuma</dd>
+          <dt>Saat</dt><dd>19:00 – 22:00</dd>
+          <dt>Yer</dt><dd>B blok, Lab 3</dd>
+          <dt>Ücret</dt><dd>Ücretsiz · pizza dahil</dd>
+          <dt>Ödül</dt><dd>+120 XP · sertifika</dd>
+        </dl>
+        <div class="between mt24"><span><b data-seat="taken">42</b> kayıt</span><span class="mini"><span data-seat="left">18</span> yer kaldı</span></div>
+        <div class="bar-p mt8"><i data-seatbar style="width:70%"></i></div>
+        <button class="btn btn-dark btn-lg mt16" style="width:100%" data-reserve="rag">Yerimi ayır <span class="arr">→</span></button>
+        <div class="row mt8">
+          <a class="btn btn-line btn-sm" target="_blank" rel="noopener" id="gcal">Takvime ekle</a>
+          <button class="btn btn-line btn-sm" data-ics="rag">.ics</button>
+          <button class="btn btn-line btn-sm" data-share>Paylaş</button>
+        </div>
+        <div class="ed-sec-t mt32"><span>Nerede?</span><span>B blok · 2. kat</span></div>
+        <div class="mapbox"><div class="here">LAB 3 · SEN</div><div>LAB 4</div><div>WC</div><div style="grid-column:span 2">KAFETERYA</div><div>SALON A</div></div>
+        <p class="mini">B blok, 2. kat · merdivenden sağa</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="sec">
+    <div class="ed-sec-t"><span>Sonra ne var?</span><a href="index.html#takvim">Tüm takvim →</a></div>
+    <div class="g3 mt16">
+      <a href="bulten.html#paper" class="card hov"><span class="label">23.12 · PAPER</span><h3 class="ed-h3">Attention Is All You Need</h3><p class="mini">Transformer'ı satır satır okuyoruz.</p></a>
+      <a href="index.html#takvim" class="card hov"><span class="label">30.12 · ATÖLYE</span><h3 class="ed-h3">LoRA ile ince ayar</h3><p class="mini">8B modeli tek GPU'da kendi verine uydur.</p></a>
+      <a href="hackathon.html" class="card dark hov"><span class="label" style="color:var(--teal-l)">08.01 · HACKATHON</span><h3 class="ed-h3">Hackathon_25</h3><p class="mini" style="color:#bbb">Öğrendiğini 48 saatte ürüne çevir.</p></a>
+    </div>
+  </section>
+</main>
+<div id="foot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // takvim bağlantısı ve katılımcı avatarları
+  document.getElementById('gcal').href = gcal(DTC.events.find(e => e.id === 'rag'));
+  document.getElementById('avs').innerHTML = 'AEBCZMSDKYTNOGHRİUPLFÇ'.split('').concat('ŞÖVJ'.split('')).map((c, i) => `<span class="av" style="background:hsl(${i * 37 % 360} 45% 45%)" data-tip="@${c.toLowerCase()}${'ayekn'[i % 5]}">${c}</span>`).join('') + '<span class="av" style="background:var(--ink)">+16</span>';
+</script>
+</body>
+</html>

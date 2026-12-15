@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · {dtc}</title>
+<meta name="description" content="Aradığın sayfa yok, ama topluluk burada.">
+<meta name="theme-color" content="#13806f">
+<base href="/dtc-web/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('dtc:theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="404">
+<div id="nav"></div>
+<main class="wrap sec">
+  <span class="eyebrow">HATA · SAYFA BULUNAMADI</span>
+  <h1 class="err404 mt24">4<b>0</b>4</h1>
+  <div class="two mt48">
+    <div class="term"><pre><span class="y">$</span> curl -I <span id="path"></span>
+HTTP/2 <span class="k">404</span>
+x-dtc-ipucu: belki yolun yanlış, belki sayfa hâlâ PR'da
+
+<span class="y">$</span> git log --oneline -1
+a1b2c3d feat: sayfa yakında</pre></div>
+    <div>
+      <p style="font-size:20px">Bu sayfa yok. Belki taşındı, belki biri <span class="code-inline">git push --force</span> yaptı.</p>
+      <div class="row wrapflex mt24">
+        <a class="btn btn-teal" href="index.html">Ana sayfa →</a>
+        <a class="btn btn-line" href="etkinlik.html">Cuma atölyesi</a>
+        <button class="btn btn-line" data-palette>⌘ Ara ( / )</button>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>document.getElementById('path').textContent = location.pathname;</script>
+</body>
+</html>

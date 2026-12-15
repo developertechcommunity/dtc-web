@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projeler · {dtc}</title>
+<meta name="description" content="dtc üyelerinin açık kaynak projeleri: NLP, görüntü işleme, ML ve daha fazlası.">
+<meta property="og:title" content="{dtc} projeleri">
+<meta property="og:description" content="Kampüste yazılan, herkese açık projeler.">
+<meta property="og:image" content="https://necmettincimen.github.io/dtc-web/assets/img/og.svg">
+<meta name="theme-color" content="#13806f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('dtc:theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+  .pv b{position:relative;font:800 44px var(--f-display);color:#fff;letter-spacing:-.04em}
+  .ldot2{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .empty{padding:60px 0;text-align:center;color:var(--muted)}
+  .srt{height:48px;border:1.4px solid var(--line-2);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);font:inherit}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body data-page="projeler">
+<div id="nav"></div>
+<main class="wrap sec" style="padding-top:28px">
+  <span class="eyebrow">// projeler</span>
+  <div class="between wrapflex" style="align-items:flex-end">
+    <h1 class="display" style="margin:6px 0 0;font-size:clamp(40px,6vw,72px)">Kampüste yazıldı,<br><span class="teal">herkese açık.</span></h1>
+    <div class="stats" style="display:flex;gap:32px">
+      <div><div class="n" data-count="12">0</div><div class="l">repo</div></div>
+      <div><div class="n" id="tstars">0</div><div class="l">yıldız</div></div>
+      <div><div class="n" data-count="186">0</div><div class="l">PR</div></div>
+    </div>
+  </div>
+
+  <h3 class="mt48">Öne çıkanlar</h3>
+  <div class="g3 mt16" id="feat"></div>
+
+  <div class="row wrapflex mt48">
+    <input class="inp" id="q" placeholder="Repo, açıklama ya da @kullanıcı ara…" style="flex:1;min-width:240px">
+    <select class="srt" id="srt"><option value="s">En çok yıldız</option><option value="f">En çok fork</option><option value="r">A → Z</option></select>
+  </div>
+  <div class="row wrapflex mt16" id="tags"></div>
+  <p class="mini mt16" id="cnt"></p>
+  <div class="proj-grid mt8" id="grid"></div>
+  <div class="empty" id="empty" hidden>Bu aramaya uyan proje yok. Belki ilk sen yazarsın? <a href="duvar.html" style="color:var(--teal)">Duvarda fikrini paylaş →</a></div>
+
+  <div class="card dark mt48 between wrapflex">
+    <div><span class="label" style="color:var(--teal-l)">PROJENİ EKLE</span><h3 style="margin:8px 0 0;font:800 30px/1.1 var(--f-display)">Repona <span class="code-inline">dtc</span> etiketini ekle, burada görünsün.</h3></div>
+    <div class="term" style="min-width:300px"><button class="copy-btn" data-copy>kopyala</button><pre>gh repo edit --add-topic dtc</pre></div>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // proje listesi: arama + etiket + sıralama
+  const { $, $$ } = $dtc, P = DTC.projects, L = DTC.lang;
+  const col = l => L[l] || '#888';
+  $('#tstars').textContent = P.reduce((a, p) => a + p.s, 0);
+  $('#feat').innerHTML = [...P].sort((a, b) => b.s - a.s).slice(0, 3).map((p, i) => `<a class="card proj hov" href="https://github.com/${p.r}" target="_blank" rel="noopener">
+    <div class="pv" style="background:linear-gradient(135deg,${col(p.l)},#0f1112)"><span class="rk">#${i + 1} · ★ ${p.s}</span><b>${p.r.split('/')[1].split('-')[0]}</b></div>
+    <div class="pb"><h4>${p.r}</h4><p class="mini" style="margin:0">${p.d}</p><div class="meta"><span><i class="ldot2" style="background:${col(p.l)}"></i> ${p.l}</span><span>★ ${p.s}</span><span>⑂ ${p.f}</span><span>${p.by}</span></div></div></a>`).join('');
+  const tags = ['all', ...new Set(P.map(p => p.tag))]; let tg = 'all';
+  $('#tags').innerHTML = tags.map(t => `<button class="chip ${t === 'all' ? 'on' : ''}" data-t="${t}">${t === 'all' ? 'Hepsi' : '#' + t} <span class="n">${t === 'all' ? P.length : P.filter(p => p.tag === t).length}</span></button>`).join('');
+  const draw = () => {
+    const q = $('#q').value.trim().toLowerCase(), s = $('#srt').value;
+    const list = P.filter(p => (tg === 'all' || p.tag === tg) && (p.r + p.d + p.by + p.l).toLowerCase().includes(q))
+      .sort((a, b) => s === 'r' ? a.r.localeCompare(b.r) : b[s] - a[s]);
+    $('#grid').innerHTML = list.map(p => `<a class="card hov" id="${p.r.split('/')[1]}" href="https://github.com/${p.r}" target="_blank" rel="noopener">
+      <div class="between"><span class="tag">#${p.tag}</span><span class="mini mono">★ ${p.s}</span></div>
+      <h4>${p.r}</h4><p>${p.d}</p>
+      <div class="between mini mono"><span><i class="ldot2" style="background:${col(p.l)}"></i> ${p.l}</span><span>⑂ ${p.f} · ${p.by}</span></div></a>`).join('');
+    $('#cnt').textContent = `${list.length} proje gösteriliyor`;
+    $('#empty').hidden = list.length > 0;
+  };
+  $('#tags').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; tg = b.dataset.t; $$('#tags .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  $('#q').addEventListener('input', draw); $('#srt').addEventListener('change', draw);
+  draw();
+  // paletten gelen #repo vurgusu
+  const h = decodeURIComponent(location.hash.slice(1)); const el = h && document.getElementById(h);
+  if (el) { el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--teal)'; }
+</script>
+</body>
+</html>

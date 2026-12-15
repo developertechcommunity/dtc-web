@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panelim · {dtc}</title>
+<meta name="description" content="dtc üye paneli: XP, seri, rozetler, sıralama ve katkı haritası.">
+<meta property="og:title" content="{dtc} panelim">
+<meta property="og:description" content="XP, rozet, sıralama: topluluktaki izin.">
+<meta property="og:image" content="https://necmettincimen.github.io/dtc-web/assets/img/og.svg">
+<meta name="theme-color" content="#0f1112">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .chart{display:flex;align-items:flex-end;gap:28px;height:200px;padding:10px 0 0;border-bottom:1px solid var(--line)}
+  .chart .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+  .chart .b i{display:block;width:100%;max-width:90px;border-radius:8px 8px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+  .chart .b span{font:500 12px var(--f-mono);color:var(--muted)}
+  .chart .b b{font:800 22px var(--f-display)}
+  .act div{display:flex;gap:10px}.act time{color:var(--muted);flex:none;width:52px}
+  .act .g{color:var(--teal)}
+  .side .logo{margin:0 12px 18px}
+  @media(max-width:900px){.side{display:flex;position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.side .qr-card,.side .logo{display:none}}
+</style>
+</head>
+<body data-page="panel">
+<div class="app">
+  <aside class="side">
+    <a href="index.html" class="logo"><b>{</b>dtc<b>}</b></a>
+    <a class="it on" href="#">◎ Panelim</a>
+    <a class="it" href="index.html#takvim">◆ Etkinlikler <span class="cnt">3</span></a>
+    <a class="it" href="hackathon.html">⚑ Hackathon_25</a>
+    <a class="it" href="duvar.html"># Duvar <span class="cnt">12</span></a>
+    <a class="it" href="projeler.html">★ Projeler</a>
+    <a class="it" href="bulten.html">¶ Bülten</a>
+    <a class="it" href="#" data-palette>⌘ Ara <span class="mini" style="margin-left:auto">/</span></a>
+    <a class="it" href="#" data-theme-toggle>◐ Tema</a>
+    <div class="qr-card">
+      <svg class="qr" id="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"></svg>
+      <div><b style="font-size:14px">Giriş kartın</b><div class="mini">Cuma · Lab 3 kapısında okut</div></div>
+    </div>
+  </aside>
+
+  <main class="main-p">
+    <div class="p-top">
+      <span class="av lg" style="background:#e07a5f">A</span>
+      <div><h1 id="hi">Merhaba, Ayşe</h1><div class="mini mono mt8">@aysey · lv.7 · Bilgisayar Müh. 3</div></div>
+      <div style="margin-left:auto" class="row">
+        <button class="btn btn-line btn-sm" data-palette>⌘ Ara</button>
+        <a class="btn btn-teal btn-sm" href="etkinlik.html">Cuma atölyesi →</a>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi"><span class="label">SIRALAMA</span><div class="v">#<span data-count="14">0</span></div><div class="d">▲ 3 bu hafta</div></div>
+      <div class="card kpi"><span class="label">SERİ</span><div class="v"><span data-count="9">0</span> hf</div><div class="d">en uzun: 11</div></div>
+      <div class="card kpi"><span class="label">SERTİFİKA</span><div class="v" data-count="5">0</div><div class="d">+1 RAG yolda</div></div>
+      <div class="card kpi"><span class="label">KATKI</span><div class="v" data-count="186">0</div><div class="d">▲ 24 bu ay</div></div>
+    </div>
+
+    <div class="p-grid">
+      <div class="card">
+        <div class="between"><b>Katkı haritası</b><span class="mini mono">son 26 hafta · 186 katkı</span></div>
+        <div class="heat mt16" data-heat="26" data-seed="14"></div>
+        <div class="row mini mt8" style="justify-content:flex-end;gap:6px">az <span class="heat sq" style="display:inline-flex;gap:3px"><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></span> çok</div>
+      </div>
+      <div class="card row" style="gap:20px">
+        <div class="ring-xp" id="ring" style="--p:0"><div><div><b style="font:800 26px var(--f-display)">lv.7</b><div class="mini">%78</div></div></div></div>
+        <div><span class="label">XP</span><div style="font:800 30px var(--f-display)">2.340<span class="mini"> / 3.000</span></div><p class="mini">lv.8 için 660 XP. Cuma atölyesi <b class="teal">+150 XP</b>.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="between"><b>p95 gecikme · pgvector</b><span class="mini mono">Mert Kaya · 50K chunk</span></div>
+        <div class="chart mt16" id="chart">
+          <div class="b"><b>180<span class="mini">ms</span></b><i data-h="100" style="background:#d9776c"></i><span>ivfflat</span></div>
+          <div class="b"><b>95<span class="mini">ms</span></b><i data-h="53" style="background:#e9b872"></i><span>ivfflat · probes=4</span></div>
+          <div class="b"><b>40<span class="mini">ms</span></b><i data-h="22" style="background:var(--teal)"></i><span>hnsw</span></div>
+        </div>
+        <p class="mini mt16">hnsw 4,5× hızlı. Cuma atölyesinin ikinci oturumunda canlı.</p>
+      </div>
+      <div class="card">
+        <div class="between"><b>Sıralama</b><div class="tabs" data-tabs><button class="chip on" data-t="lx">XP</button> <button class="chip" data-t="lp">PR</button></div></div>
+        <div id="t-lx" class="tab-pane mt8" data-leaders="7" data-key="xp"></div>
+        <div id="t-lp" class="tab-pane mt8" data-leaders="7" data-key="pr" hidden></div>
+      </div>
+
+      <div class="card">
+        <b>Son hareketler</b>
+        <div class="act mt16">
+          <div><time>2 sa</time><span>PR birleşti · <span class="g">dtc/rag-atolye#14</span> <span class="g">+40 XP</span></span></div>
+          <div><time>dün</time><span>RAG atölyesine yer ayırdın · <span class="g">+10 XP</span></span></div>
+          <div><time>2 gün</time><span>Duvarda paylaşım · 18 beğeni</span></div>
+          <div><time>4 gün</time><span>Rozet: <span class="g">GPU</span> açıldı</span></div>
+          <div><time>1 hf</time><span>Paper kulübü · “LoRA” özetin yayında</span></div>
+          <div><time>2 hf</time><span>Seri 9 haftaya çıktı 🔥</span></div>
+        </div>
+        <div class="term mt16 iterm"><pre><span class="y">$</span> dtc join --kampus</pre></div>
+      </div>
+      <div class="card">
+        <div class="between"><b>Rozetler</b><span class="mini mono" id="bc"></span></div>
+        <div class="badges mt16" id="badges"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // panel: ad, xp halkası, grafik, rozet, qr
+  const { $, $$, store } = $dtc;
+  const u = store.get('user'); if (u && u.n) $('#hi').textContent = 'Merhaba, ' + u.n.split(' ')[0];
+  setTimeout(() => { $('#ring').style.setProperty('--p', 78); $$('#chart i').forEach(i => i.style.height = i.dataset.h + '%'); }, 300);
+  const B = DTC.badges;
+  $('#badges').innerHTML = B.map(b => `<div class="bdg ${b.got ? 'got' : 'lock'}" data-toast="${b.got ? b.n + ' rozeti sende' : b.n + ': henüz kilitli'}" data-ic="${b.got ? '★' : '🔒'}">${b.i}<small>${b.n}</small></div>`).join('');
+  $('#bc').textContent = `${B.filter(b => b.got).length}/${B.length}`;
+  // basit, sabit desenli QR görünümü
+  let s = 47, q = ''; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const fin = (x, y) => [[0, 0], [14, 0], [0, 14]].some(([a, c]) => x >= a && x < a + 7 && y >= c && y < c + 7);
+  const finOn = (x, y) => { const a = x % 14 > 6 ? x - 14 : x % 14, c = y % 14 > 6 ? y - 14 : y % 14, m = Math.max(Math.abs(a - 3), Math.abs(c - 3)); return m !== 2; };
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) if (fin(x, y) ? finOn(x, y) : r() > .5) q += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  $('#qr').innerHTML = q;
+</script>
+</body>
+</html>

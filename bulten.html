@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bülten v47 · {dtc}</title>
+<meta name="description" content="Developer Tech Community haftalık yapay zekâ ve yazılım bülteni. v47 · Hafta 51.">
+<meta property="og:title" content="{dtc} bülteni · v47">
+<meta property="og:description" content="Yapay zekâ ve yazılım bülteni · 1.248 üye · 37 repo">
+<meta property="og:image" content="https://necmettincimen.github.io/dtc-web/assets/img/og.svg">
+<meta name="theme-color" content="#13806f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="dtc bülteni" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('dtc:theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="paper" data-page="bulten">
+<div id="nav"></div>
+
+<main class="wrap">
+  <header class="ed-mast">
+    <h1>{ Developer<br><b>Tech Community</b> }</h1>
+    <div class="sub">// yapay zekâ ve yazılım bülteni · <span data-count="1248">1.248</span> üye · 37 repo<br><span style="color:var(--ink)">v47 · HAFTA 51 · 15 ARALIK 2026</span></div>
+  </header>
+  <nav class="ed-nav">
+    <a href="#" class="on">Bu hafta</a><a href="#paper">Paper kulübü</a><a href="#takvim">Takvim</a><a href="hackathon.html">Hackathon<span class="kayit">KAYIT</span></a><a href="projeler.html">Projeler</a><a href="#katki">Katkı</a><a href="#abone">Abone ol</a>
+  </nav>
+  <div class="changelog"><span class="lb">CHANGELOG</span><span id="clog"></span><a href="#takvim">Tümü →</a></div>
+
+  <div class="ed-grid">
+    <div class="ed-main">
+      <article class="rv">
+        <span class="label">KAPAK · ATÖLYE</span>
+        <h2 class="bigq mt8">Ders notlarını okuyan asistanı <em class="serif" style="color:var(--teal)">kendin</em> kur.</h2>
+        <p style="font-size:19px;line-height:1.6;max-width:680px">Cuma 19:00'da B blok Lab 3'te üç saatlik RAG atölyesi var. Notlarını parçalıyor, pgvector'e koyuyor ve llama3.1 ile kaynak göstererek cevaplatıyoruz. 60 yerin 42'si doldu.</p>
+        <div class="term bar mt16"><span class="t-title">~/rag-atolye</span>
+          <pre data-typing='[["$ python ask.py \"Final hangi hafta?\"","p"],["<span class=\"c\">retrieving 4 chunk · 38 ms</span>"],["<span class=\"g\">→</span> 15. hafta, 12 Ocak Pazartesi. <span class=\"y\">[izlence.pdf s.3]</span>"]]'></pre></div>
+        <div class="row mt16"><a class="btn btn-dark" href="etkinlik.html">Atölye detayı <span class="arr">→</span></a><span class="mini"><span data-seat="left">18</span> yer kaldı</span></div>
+      </article>
+
+      <hr class="rule mt48">
+      <section class="rv">
+        <div class="ed-sec-t"><span>Bu hafta merge edilenler</span><span>dtc/tez-ozetleyici</span></div>
+        <div class="diff mt16">
+          <div class="a"><span>+ hnsw indeksi, p95 180 → 40 ms</span><span>#212 @mertk</span></div>
+          <div class="a"><span>+ Türkçe tokenizer desteği</span><span>#209 @elifk</span></div>
+          <div class="m"><span>~ chunk boyutu 512 → 384</span><span>#207 @canayd</span></div>
+          <div class="r"><span>− eski ivfflat kodu</span><span>#205 @mertk</span></div>
+        </div>
+      </section>
+
+      <hr class="rule mt48">
+      <section id="paper" class="rv">
+        <div class="ed-sec-t"><span>Paper kulübü · 23.12</span><span>arXiv:1706.03762</span></div>
+        <h3 class="ed-h3" style="font-size:40px">Attention Is All You Need</h3>
+        <p class="mini">Vaswani vd. · NeurIPS 2017 · 15 sayfa · okuma süresi ~45 dk</p>
+        <p class="quote-serif">“Recurrence'ı tamamen bırakıp yalnızca dikkat mekanizmasına dayanan yeni, basit bir mimari öneriyoruz: Transformer.”</p>
+        <div class="g3 mt16">
+          <div class="card"><span class="label">ÖNCE OKU</span><p class="mini">Bölüm 3.2 · Scaled dot-product attention</p></div>
+          <div class="card"><span class="label">TARTIŞACAĞIZ</span><p class="mini">Neden √dₖ'ye bölüyoruz?</p></div>
+          <div class="card"><span class="label">KOD</span><p class="mini">150 satırda sıfırdan attention</p></div>
+        </div>
+      </section>
+
+      <hr class="rule mt48">
+      <section id="takvim" class="rv">
+        <div class="ed-sec-t"><span>Takvim</span><a href="index.html#takvim">Tümü →</a></div>
+        <table class="ed-table mt8"><tbody id="tbl"></tbody></table>
+      </section>
+
+      <hr class="rule mt48">
+      <section class="rv">
+        <div class="ed-sec-t"><span>Vitrin · topluluktan</span><a href="projeler.html">37 repo →</a></div>
+        <div class="showcase mt8" id="show"></div>
+      </section>
+
+      <hr class="rule mt48">
+      <section class="rv">
+        <div class="ed-sec-t"><span>Rakamlarla 2026</span><span>1 Oca – 15 Ara</span></div>
+        <div class="stats mt16">
+          <div><div class="n" data-count="1248">0</div><div class="l">üye</div></div>
+          <div><div class="n" data-count="47">0</div><div class="l">etkinlik</div></div>
+          <div><div class="n" data-count="1904">0</div><div class="l">commit</div></div>
+          <div><div class="n" data-count="312">0</div><div class="l">PR</div></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="ed-side">
+      <section id="katki">
+        <div class="ed-sec-t"><span>Katkı haritası</span><span>26 hafta</span></div>
+        <div class="heat sq mt8" data-heat="20" data-seed="47"></div>
+        <p class="mini"><b>1.904</b> commit · <b>312</b> PR · 64 katkıcı</p>
+      </section>
+      <section class="mt32">
+        <div class="ed-sec-t"><span>Ayın katkıcıları</span><span>PR</span></div>
+        <div data-leaders="4" data-key="pr"></div>
+      </section>
+      <section class="mt32">
+        <div class="ed-sec-t"><span>Discord</span><span><span class="ldot"></span> 86 çevrimiçi</span></div>
+        <div class="dc mt8">
+          <div class="ch"><span>#genel</span><b>12</b></div>
+          <div class="ch"><span>#yardim-python</span><b>5</b></div>
+          <div class="ch"><span>#hackathon-takim</span><b>21</b></div>
+          <div class="ch"><span>#paper-kulubu</span><b>8</b></div>
+          <a class="btn btn-dark btn-sm mt8" href="#" data-toast="Discord daveti e-postana gönderildi" data-ic="✉">Sunucuya katıl</a>
+        </div>
+      </section>
+      <section class="mt32" id="abone">
+        <div class="ed-sec-t"><span>Abone ol</span><a href="feed.xml">RSS</a></div>
+        <p class="mini">Her Salı 09:00. Bir dakikada okunur, spam yok.</p>
+        <form class="ask-box" data-sub><input class="inp" type="email" placeholder="ad@ogr.edu.tr" required aria-label="E-posta"><button class="btn btn-teal">Abone ol</button></form>
+      </section>
+      <section class="mt32">
+        <div class="card dark"><span class="label" style="color:var(--teal-l)">HACKATHON_25 · 08.01</span>
+          <div class="cd mt8" data-cd="2027-01-08T18:00:00+03:00" data-fmt="text" style="display:block;border:0;font:700 22px var(--f-mono)"></div>
+          <a class="btn btn-teal btn-sm mt16" href="hackathon.html">Takımını kur →</a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // changelog döngüsü, takvim tablosu, vitrin
+  const cl = document.getElementById('clog'); let ci = 0;
+  const sh = () => { const [d, t] = DTC.changelog[ci++ % DTC.changelog.length]; cl.innerHTML = `<b class="mono">${d}</b> · ${t}`; };
+  sh(); setInterval(sh, 4000);
+  document.getElementById('tbl').innerHTML = DTC.events.slice(0, 7).map(e => `<tr><td class="dt">${e.d}</td><td><a href="${e.href || '#'}" class="tt">${e.t}</a><div class="mini">${e.day} · ${e.w}</div></td><td class="hide-m"><span class="st-b ${e.stc}">${e.st}</span></td></tr>`).join('');
+  document.getElementById('show').innerHTML = DTC.projects.slice(0, 3).map(p => `<a href="projeler.html"><h4>${p.r.split('/')[1]}</h4><p class="mini">${p.d}</p><p class="mini">★ ${p.s} · ${p.by}</p></a>`).join('');
+</script>
+</body>
+</html>
