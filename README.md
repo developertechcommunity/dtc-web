@@ -2,7 +2,7 @@
 
 Kampüsteki yapay zekâ ve yazılım topluluğunun web sitesi.
 
-**Canlı:** https://necmettincimen.github.io/dtc-web/
+**Canlı:** https://developertechcommunity.github.io/dtc-web/
 
 ## Sayfalar
 

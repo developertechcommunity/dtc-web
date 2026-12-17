@@ -38,7 +38,7 @@
           <p style="color:var(--muted);max-width:340px">Developer Tech Community. Kampüsün yapay zekâ ve yazılım topluluğu. 2022'den beri açık kaynak.</p>
           <form class="join mt16" data-sub><input class="inp" type="email" placeholder="ad@ogr.edu.tr" required aria-label="E-posta"><button class="btn btn-teal">Abone ol</button></form></div>
         <div><h4>Topluluk</h4><ul><li><a href="index.html#takvim">Etkinlikler</a></li><li><a href="hackathon.html">Hackathon_25</a></li><li><a href="duvar.html">Duvar</a></li><li><a href="panel.html">Panelim</a></li></ul></div>
-        <div><h4>Kaynaklar</h4><ul><li><a href="bulten.html">Bülten</a></li><li><a href="projeler.html">Projeler</a></li><li><a href="etkinlik.html">RAG atölyesi</a></li><li><a href="https://github.com/necmettincimen/dtc-web">Kaynak kod ↗</a></li></ul></div>
+        <div><h4>Kaynaklar</h4><ul><li><a href="bulten.html">Bülten</a></li><li><a href="projeler.html">Projeler</a></li><li><a href="etkinlik.html">RAG atölyesi</a></li><li><a href="https://github.com/developertechcommunity/dtc-web">Kaynak kod ↗</a></li></ul></div>
         <div><h4>Bağlan</h4><ul><li><a href="#">Discord</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li></ul></div>
       </div>
       <div class="big-mark"><b>{</b>dtc<b>}</b></div>

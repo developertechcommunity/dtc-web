@@ -2,29 +2,29 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>dtc bülteni</title>
-  <link>https://necmettincimen.github.io/dtc-web/bulten.html</link>
-  <atom:link href="https://necmettincimen.github.io/dtc-web/feed.xml" rel="self" type="application/rss+xml"/>
+  <link>https://developertechcommunity.github.io/dtc-web/bulten.html</link>
+  <atom:link href="https://developertechcommunity.github.io/dtc-web/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Developer Tech Community: etkinlikler, projeler ve haftanın notları.</description>
   <language>tr</language>
   <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0300</lastBuildDate>
   <item>
     <title>Cuma: RAG atölyesi, Lab 3 (42/60 dolu)</title>
-    <link>https://necmettincimen.github.io/dtc-web/etkinlik.html</link>
-    <guid>https://necmettincimen.github.io/dtc-web/etkinlik.html#2026-12-18</guid>
+    <link>https://developertechcommunity.github.io/dtc-web/etkinlik.html</link>
+    <guid>https://developertechcommunity.github.io/dtc-web/etkinlik.html#2026-12-18</guid>
     <pubDate>Tue, 15 Dec 2026 09:00:00 +0300</pubDate>
     <description>pgvector, chunk stratejileri ve hnsw ile 40 ms p95. 18 Aralık 19:00, B blok Lab 3.</description>
   </item>
   <item>
     <title>Hackathon_25 kayıtları açık</title>
-    <link>https://necmettincimen.github.io/dtc-web/hackathon.html</link>
-    <guid>https://necmettincimen.github.io/dtc-web/hackathon.html#2027</guid>
+    <link>https://developertechcommunity.github.io/dtc-web/hackathon.html</link>
+    <guid>https://developertechcommunity.github.io/dtc-web/hackathon.html#2027</guid>
     <pubDate>Mon, 14 Dec 2026 10:00:00 +0300</pubDate>
     <description>08–10 Ocak 2027, 48 saat. Takımını kur, yerini ayır.</description>
   </item>
   <item>
     <title>Bülten #12: haftanın projeleri</title>
-    <link>https://necmettincimen.github.io/dtc-web/bulten.html</link>
-    <guid>https://necmettincimen.github.io/dtc-web/bulten.html#12</guid>
+    <link>https://developertechcommunity.github.io/dtc-web/bulten.html</link>
+    <guid>https://developertechcommunity.github.io/dtc-web/bulten.html#12</guid>
     <pubDate>Tue, 08 Dec 2026 09:00:00 +0300</pubDate>
     <description>menu-rag, kampüs botu ve paper kulübünden LoRA özeti.</description>
   </item>
